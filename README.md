@@ -1,27 +1,37 @@
 # Loagma Hire
 
-Loagma Hire is a local-first internal applicant-tracking and hiring workflow application for a hiring team. It provides a dashboard, application inbox, candidate profiles, job-specific pipelines, internal notes, and stage history.
+Loagma Hire is an internal applicant tracking and hiring workflow application for a hiring team. It provides a dashboard, application inbox, candidate profiles, job specific pipelines, internal notes, and stage history.
 
 ## Problem and scope
 
-The application helps a hiring team review submitted applications, filter and sort candidates, inspect candidate answers and links, move candidates through configured stages, record private notes, and monitor job-level hiring activity.
+The application helps a hiring team review submitted applications, filter and sort candidates, inspect candidate answers and links, move candidates through configured stages, record private notes, and monitor job level hiring activity.
 
-This repository does not claim direct integration with Loagma's existing PHP application portal. The standalone REST ingestion endpoint implements the fixed field model observed from a supplied live-form screenshot.
+This repository does not claim direct integration with Loagma's existing PHP application portal. The standalone REST ingestion endpoint implements the fixed field model observed from the current Loagma's hiring page.
 
 ## Features
 
-- Job-scoped dashboard metrics, stage distribution, and recent applications
-- Application inbox with case-insensitive name/email search, job/stage filters, sorting, and server-side pagination
+- Job scoped dashboard metrics, stage distribution, and recent applications
+- Application inbox with name/email search, job/stage filters, sorting, and server side pagination
 - Candidate profile with contact details, application answers, LinkedIn/resume/project links, notes, and stage history
-- Job-specific ordered pipelines with initial and terminal stages
+- Job specific ordered pipelines with initial and terminal stages
 - Private internal notes attributed to the seeded demo admin
 - Active job and pipeline views
 
-Job creation/editing and applicant-facing account features are not implemented.
+Note: Job creation/editing and applicant facing account features are not implemented.
 
 ## Screenshots
 
-No screenshots are currently included. Capture reviewed, synthetic demo screenshots under [docs/screenshots/](docs/screenshots/README.md). Do not publish real applicant PII or private resume content.
+![DashBoard Page](./docs/screenshots/dashboard.png)
+
+![Applications list page](./docs/screenshots/applications.png)
+
+![Application Detiail Page](./docs/screenshots/application-detail.png)
+
+![Jobs Page](./docs/screenshots/jobs.png)
+
+![Job Detail Page](./docs/screenshots/job-detail.png)
+
+
 
 ## Tech stack and versions
 
@@ -203,14 +213,12 @@ See [ASSUMPTIONS.md](ASSUMPTIONS.md). There is no direct PHP portal integration,
 ## Future improvements
 
 - Authentication and role-based authorization
+- Dynamic form for different jobs
 - Real applicant form integration and resume file storage
 - Job administration and pipeline editing
 - Email/notification integration
 - Automated backend and frontend tests
 - Public deployment and data protection controls
 
-These are ideas, not implemented functionality.
-
 ## Submission/demo
 
-Prepare a 2–3 minute demo showing the dashboard, application search, candidate profile, stage transition, notes, and job pipelines. Use synthetic V3 records and do not display real personal data.
