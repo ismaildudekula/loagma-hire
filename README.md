@@ -220,5 +220,3 @@ See [ASSUMPTIONS.md](ASSUMPTIONS.md). There is no direct PHP portal integration,
 - Automated backend and frontend tests
 - Public deployment and data protection controls
 
-## Submission/demo
-
