@@ -1,0 +1,205 @@
+{
+  "info": {
+    "_postman_id": "a2517f44-4c36-4c0d-b316-98bdbdefd734",
+    "name": "Loagma Hire API",
+    "description": "Local review collection for the REST endpoints inspected in the sibling Spring Boot backend. Set jobId, stageId, and applicationId from responses before using dependent requests. POST and PATCH requests modify the local database; use only a disposable demo database. All request examples are synthetic.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080",
+      "type": "string",
+      "description": "Backend origin; local default."
+    },
+    {
+      "key": "jobId",
+      "value": "",
+      "type": "string",
+      "description": "Set to an id returned by GET /api/jobs."
+    },
+    {
+      "key": "stageId",
+      "value": "",
+      "type": "string",
+      "description": "Set to a stage id returned by GET /api/jobs/{jobId}/stages."
+    },
+    {
+      "key": "applicationId",
+      "value": "",
+      "type": "string",
+      "description": "Set to an id returned by GET /api/applications or the create request."
+    }
+  ],
+  "item": [
+    {
+      "name": "Dashboard",
+      "item": [
+        {
+          "name": "Get job dashboard summary",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/dashboard/summary?jobId={{jobId}}",
+            "description": "Requires jobId to be set to a valid job id."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Jobs",
+      "item": [
+        {
+          "name": "List active jobs",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/jobs"
+          },
+          "response": []
+        },
+        {
+          "name": "Get job details (includes stages)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/jobs/{{jobId}}"
+          },
+          "response": []
+        },
+        {
+          "name": "List job stages",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/jobs/{{jobId}}/stages"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Applications",
+      "item": [
+        {
+          "name": "List applications (first page)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/applications?page=0&size=20&sortBy=submittedAt&sortDirection=DESC"
+          },
+          "response": []
+        },
+        {
+          "name": "Filter applications by job",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/applications?jobId={{jobId}}&page=0&size=20"
+          },
+          "response": []
+        },
+        {
+          "name": "Get application details",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/applications/{{applicationId}}"
+          },
+          "response": []
+        },
+        {
+          "name": "Create synthetic demo application",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"jobId\": {{jobId}},\n  \"fullName\": \"Sample Candidate\",\n  \"email\": \"sample.candidate@example.com\",\n  \"phone\": \"+1-202-555-0101\",\n  \"currentCity\": \"Example City\",\n  \"yearsExperience\": \"5 years\",\n  \"linkedinUrl\": null,\n  \"resumeUrl\": \"https://example.com/resume\",\n  \"projectLinks\": [\n    \"https://example.com/project\"\n  ],\n  \"hardestProductionProblem\": \"Synthetic local Postman example; no real applicant information.\",\n  \"whyHireMe\": \"Synthetic local Postman example; no real applicant information.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/api/applications",
+            "description": "Creates a record. Set jobId to an active job and run only against a disposable local demo database."
+          },
+          "response": []
+        },
+        {
+          "name": "Update application stage",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"stageId\": {{stageId}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/api/applications/{{applicationId}}/stage",
+            "description": "Changes application state and appends history. Set applicationId and a stageId belonging to its job; terminal-stage transitions cannot be reversed."
+          },
+          "response": []
+        },
+        {
+          "name": "List internal notes",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/applications/{{applicationId}}/notes"
+          },
+          "response": []
+        },
+        {
+          "name": "Add synthetic internal note",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"content\": \"Synthetic local Postman review note.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/api/applications/{{applicationId}}/notes",
+            "description": "Creates a note. Use only a synthetic application in a disposable local database."
+          },
+          "response": []
+        },
+        {
+          "name": "Get application stage history",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/applications/{{applicationId}}/history"
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
